@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>اتاق {{ room_id }} | نقاش‌چی</title>
+<link rel="stylesheet" href="/static/style.css"><script src="/static/socket.io.min.js"></script></head>
+<body class="game-body" data-room="{{ room_id }}">
+<div class="game-layout">
+<header class="game-header"><a class="brand compact" href="/"><div class="brand-mark">✦</div><div><strong>نقاش‌چی</strong><small>DRAWGUESS PRO</small></div></a>
+<div class="room-chip"><span>کد اتاق</span><b id="room-code">{{ room_id }}</b><button id="copy-code" title="کپی کد">⧉</button></div>
+<div class="header-actions"><div class="round-chip" id="round-label">آماده‌سازی</div><button class="icon-action" id="sound-btn" title="صدا">♫</button><button class="icon-action" id="leave-btn" title="خروج">↗</button></div></header>
+<main class="game-main">
+<section class="play-column">
+<div class="status-strip"><div class="timer-wrap"><span class="timer-icon">◷</span><strong id="timer">--:--</strong><small>زمان باقی‌مانده</small></div><div class="word-panel"><small id="word-label">وضعیت بازی</small><strong id="word-hint">در انتظار بازیکنان...</strong></div><div class="drawer-badge" id="drawer-badge">نوبت نقاشی: —</div></div>
+<div class="canvas-shell">
+<div class="canvas-toolbar" id="toolbar" hidden>
+<div class="tool-group colors" id="colors"><button class="swatch active" data-color="#172033" style="--swatch:#172033" title="ذغالی"></button><button class="swatch" data-color="#ef476f" style="--swatch:#ef476f"></button><button class="swatch" data-color="#ff9f1c" style="--swatch:#ff9f1c"></button><button class="swatch" data-color="#f6c945" style="--swatch:#f6c945"></button><button class="swatch" data-color="#2ec4b6" style="--swatch:#2ec4b6"></button><button class="swatch" data-color="#3685f5" style="--swatch:#3685f5"></button><button class="swatch" data-color="#845ec2" style="--swatch:#845ec2"></button><button class="swatch" data-color="#ffffff" style="--swatch:#ffffff"></button></div>
+<div class="tool-group"><button class="tool-btn active" data-tool="pen" title="قلم">✎</button><button class="tool-btn" data-tool="eraser" title="پاک‌کن">▱</button><select id="brush-size" aria-label="اندازه قلم"><option value="3">نازک</option><option value="6" selected>معمولی</option><option value="11">ضخیم</option><option value="18">خیلی ضخیم</option></select></div>
+<div class="tool-group"><button class="tool-btn" id="undo-btn" title="واگرد">↶</button><button class="tool-btn" id="clear-btn" title="پاک کردن بوم">⌫</button><button class="tool-btn skip-tool" id="skip-btn" title="تعویض کلمه">⟳</button></div></div>
+<canvas id="board" aria-label="بوم نقاشی"></canvas>
+<div class="canvas-hint" id="canvas-hint">به محض شروع دور، نقاشی اینجا نمایش داده می‌شود.</div>
+<div class="drawer-word" id="drawer-word" hidden></div>
+</div>
+<div class="guess-bar"><div class="guess-icon">✦</div><input id="guess-input" maxlength="100" placeholder="حدس خودت را اینجا بنویس..." autocomplete="off"><button id="guess-send">ارسال حدس <span>←</span></button></div>
+<div class="mobile-panels"><button data-panel="players-panel">بازیکنان</button><button data-panel="chat-panel">گفت‌وگو</button></div>
+</section>
+<aside class="side-column">
+<section class="panel players-panel" id="players-panel"><div class="panel-heading"><div><span class="panel-kicker">LEADERBOARD</span><h3>بازیکنان <small id="player-count">۰</small></h3></div><span class="online-mark">● آنلاین</span></div><ol id="players-list" class="players-list"></ol></section>
+<section class="panel chat-panel" id="chat-panel"><div class="panel-heading"><div><span class="panel-kicker">LIVE CHAT</span><h3>گفت‌وگو</h3></div><span class="chat-mark">•••</span></div><div id="chat-log" class="chat-log"></div><div class="chat-compose"><input id="chat-input" maxlength="180" placeholder="پیام بنویس..."><button id="chat-send">➤</button></div></section>
+<section class="panel host-panel" id="host-panel" hidden><div class="panel-heading"><div><span class="panel-kicker">ROOM CONTROL</span><h3>تنظیمات میزبان</h3></div></div><label>زمان هر دور<select id="round-time"><option value="60">۶۰ ثانیه</option><option value="90" selected>۹۰ ثانیه</option><option value="120">۱۲۰ ثانیه</option><option value="150">۱۵۰ ثانیه</option></select></label><label>تعداد دورها<select id="rounds"><option value="3">۳ دور</option><option value="5">۵ دور</option><option value="8" selected>۸ دور</option><option value="10">۱۰ دور</option><option value="15">۱۵ دور</option></select></label><label class="check-label"><input type="checkbox" id="hint-toggle" checked> راهنمای تدریجی کلمه</label><button class="btn btn-primary" id="save-settings">ذخیره تنظیمات</button><button class="btn btn-secondary" id="start-btn">شروع بازی</button></section>
+</aside>
+</main>
+</div>
+<div class="modal-backdrop" id="end-modal" hidden><section class="end-card"><div class="trophy">🏆</div><span class="panel-kicker">GAME COMPLETE</span><h2>بازی تمام شد!</h2><ol id="final-list"></ol><button class="btn btn-primary" id="again-btn">بازی دوباره</button><a href="/" class="home-link">بازگشت به صفحه اصلی</a></section></div>
+<div class="toast" id="toast"></div>
+<script src="/static/game.js"></script></body></html>

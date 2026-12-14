@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+android-wrapper/node_modules/
+android-wrapper/android/
+android-wrapper/package-lock.json
+.DS_Store
